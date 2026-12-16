@@ -3,11 +3,15 @@
 
   <!-- Vehicle mass specification (total realistic vehicle target: 75.9 kg) -->
   <xacro:property name="robot_mass" value="75.9"/>
+  <!-- Chassis steel density (kg/m^3) -->
+  <xacro:property name="steel_density" value="7850"/>
+  <!-- Effective solid-steel volume represented by the hollow chassis (m^3) -->
+  <xacro:property name="body_volume" value="0.007533757962"/>
   <xacro:property name="wheel_mass" value="3.5"/>
   <!-- Total mass of all 14 accessory links (mounts, sensors, turret assembly) -->
   <xacro:property name="accessories_mass" value="2.76"/>
-  <!-- Body mass dynamically calculated so total vehicle mass equals robot_mass -->
-  <xacro:property name="body_mass" value="${robot_mass - 4*wheel_mass - accessories_mass}"/>
+  <!-- Body mass derived from steel density and effective chassis volume -->
+  <xacro:property name="body_mass" value="${steel_density*body_volume}"/>
 
   <!-- Wheel friction parameters -->
   <xacro:property name="mu1" value="1.0"/>

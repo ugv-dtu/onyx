@@ -27,3 +27,8 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 Drive with the keys shown by teleop. The turret accepts yaw and pitch targets
 in radians on `/turret/yaw/cmd` and `/turret/pitch/cmd`.
+
+The `WaterPhysics` Gazebo system applies buoyancy and hydrodynamic drag to the
+rover chassis only while its footprint overlaps the configured water region in
+`worlds/tekno_world.sdf`. It uses the region's waterline and bottom, so the
+rover receives no water forces on dry parts of the course.

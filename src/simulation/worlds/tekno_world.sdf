@@ -31,20 +31,31 @@
       <heading_deg>0</heading_deg>
     </spherical_coordinates>
 
-         <!-- Buoyancy System -->
-    <plugin filename="gz-sim-buoyancy-system"
-            name="gz::sim::systems::Buoyancy">
-      <!-- Water density -->
-      <graded_buoyancy>
-        <default_density>1000</default_density>
-
-        <!-- Air above water -->
-        <density_change>
-          <above_depth>0.4</above_depth>
-          <density>1.225</density>
-        </density_change>
-      </graded_buoyancy>
-
+    <plugin filename="libwater_physics.so"
+            name="simulation::WaterPhysics">
+      <rover_model_name>onyx</rover_model_name>
+      <rover_base_link_name>base_link</rover_base_link_name>
+      <water_density>1000</water_density>
+      <gravitational_acceleration>9.81</gravitational_acceleration>
+      <water_surface_height>0.4</water_surface_height>
+      <water_bottom_height>0.0</water_bottom_height>
+      <water_min_x>-7.4848</water_min_x>
+      <water_max_x>-4.2848</water_max_x>
+      <water_min_y>-9.5</water_min_y>
+      <water_max_y>-6.5</water_max_y>
+      <rover_length>1.41</rover_length>
+      <rover_width>0.7059</rover_width>
+      <rover_height>0.3353</rover_height>
+      <hull_center_x>0.0</hull_center_x>
+      <hull_center_y>0.0019</hull_center_y>
+      <hull_center_z>0.1808</hull_center_z>
+      <surge_damping>150</surge_damping>
+      <sway_damping>150</sway_damping>
+      <heave_damping>1500</heave_damping>
+      <quadratic_drag_coefficient>1.0</quadratic_drag_coefficient>
+      <roll_damping>100</roll_damping>
+      <pitch_damping>100</pitch_damping>
+      <yaw_damping>40</yaw_damping>
     </plugin>
 
     <gravity>0 0 -9.81</gravity>
