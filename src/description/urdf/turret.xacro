@@ -127,6 +127,32 @@
       <child link="aiming_laser_link"/>
       <origin xyz="0 0 0.028" rpy="0 0 0"/>
     </joint>
+
+    <!-- Laser ray sensor: 1.5 mrad beam spread (<= 1.5 cm spot at 10 m) -->
+    <gazebo reference="aiming_laser_link">
+      <sensor name="aiming_laser_ray" type="gpu_lidar">
+        <pose>0.015 0 0 0 0 0</pose>
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <visualize>true</visualize>
+        <topic>/turret/laser/scan</topic>
+        <lidar>
+          <scan>
+            <horizontal>
+              <samples>3</samples>
+              <resolution>1</resolution>
+              <min_angle>-0.00075</min_angle>
+              <max_angle>0.00075</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.05</min>
+            <max>15.0</max>
+            <resolution>0.001</resolution>
+          </range>
+        </lidar>
+      </sensor>
+    </gazebo>
   </xacro:macro>
 
 </robot>

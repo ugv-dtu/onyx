@@ -39,6 +39,10 @@ def generate_launch_description():
         'models',
     ])
 
+    plugin_path = PathJoinSubstitution([
+        FindPackagePrefix('simulation'), 'lib',
+    ])
+
     resource_path = [
         course_model_path,
         ':',
@@ -46,7 +50,7 @@ def generate_launch_description():
         ':',
         EnvironmentVariable('GZ_SIM_RESOURCE_PATH', default_value=''),
     ]
-    
+
     spawn_robot = TimerAction(
         period=5.0,
         actions=[Node(
@@ -56,6 +60,9 @@ def generate_launch_description():
                 '-world', 'tekno_world',
                 '-topic', 'robot_description',
                 '-name', 'onyx',
+                '-x', '-9.6302',
+                '-y', '-7.8194',
+                '-z', '0.4',
             ],
             output='screen',
         )],
@@ -107,6 +114,15 @@ def generate_launch_description():
         output='screen',
     )
 
+    door_command_bridge = Node(
+        package='ros_gz_bridge',
+        executable='parameter_bridge',
+        arguments=[
+            '/sliding_door/cmd_vel@std_msgs/msg/Float64]gz.msgs.Double',
+        ],
+        output='screen',
+    )
+
     gps_visualizer = Node(
         package='simulation',
         executable='onyx_gps_visualizer',
@@ -132,12 +148,22 @@ def generate_launch_description():
             'headless', default_value='false',
             description='true = no window (use for training).'),
         SetEnvironmentVariable('GZ_SIM_RESOURCE_PATH', resource_path),
+        SetEnvironmentVariable(
+            'GZ_SIM_SYSTEM_PLUGIN_PATH',
+            [
+                plugin_path,
+                ':',
+                EnvironmentVariable(
+                    'GZ_SIM_SYSTEM_PLUGIN_PATH', default_value=''),
+            ],
+        ),
         gz_sim,
         spawn_robot,
         clock_bridge,
         sensor_bridge,
         drive_command_bridge,
         turret_command_bridge,
+        door_command_bridge,
         gps_visualizer,
         rviz,
     ])

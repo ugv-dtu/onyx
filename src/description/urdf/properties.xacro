@@ -3,15 +3,29 @@
 
   <!-- Vehicle mass specification (total realistic vehicle target: 75.9 kg) -->
   <xacro:property name="robot_mass" value="75.9"/>
+  <!-- Chassis steel density (kg/m^3) -->
+  <xacro:property name="steel_density" value="7850"/>
+  <!-- Effective solid-steel volume represented by the hollow chassis (m^3) -->
+  <xacro:property name="body_volume" value="0.007533757962"/>
   <xacro:property name="wheel_mass" value="3.5"/>
   <!-- Total mass of all 14 accessory links (mounts, sensors, turret assembly) -->
   <xacro:property name="accessories_mass" value="2.76"/>
-  <!-- Body mass dynamically calculated so total vehicle mass equals robot_mass -->
-  <xacro:property name="body_mass" value="${robot_mass - 4*wheel_mass - accessories_mass}"/>
+  <!-- Body mass derived from steel density and effective chassis volume -->
+  <xacro:property name="body_mass" value="${steel_density*body_volume}"/>
 
   <!-- Wheel friction parameters -->
   <xacro:property name="mu1" value="1.0"/>
   <xacro:property name="mu2" value="0.6"/>
+  <!-- Wheel joint torque limit (N*m per wheel) -->
+  <xacro:property name="wheel_effort_limit" value="297.6"/>
+  <!-- Top speed limit (m/s) -->
+  <xacro:property name="max_linear_speed" value="2.5"/>
+  <!-- Derived wheel joint angular velocity limit (rad/s) -->
+  <xacro:property name="max_wheel_velocity" value="${max_linear_speed / wheel_radius}"/>
+  <!-- Rolling resistance coefficient on loose gravel (0.03 to 0.08) -->
+  <xacro:property name="rolling_resistance_coeff" value="0.05"/>
+  <!-- Derived rolling resistance torque per wheel (N*m) -->
+  <xacro:property name="wheel_joint_friction" value="${rolling_resistance_coeff * (robot_mass * 9.81 / 4.0) * wheel_radius}"/>
 
   <!-- Wheel dimensions and placement -->
   <xacro:property name="wheel_radius" value="0.2286"/>

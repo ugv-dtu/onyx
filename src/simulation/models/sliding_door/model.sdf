@@ -1,0 +1,77 @@
+<?xml version="1.0"?>
+<sdf version="1.9">
+  <model name="sliding_door">
+    <!-- Fixed anchor link for the door frame/rail -->
+    <link name="frame_link"/>
+
+    <joint name="world_to_frame" type="fixed">
+      <parent>world</parent>
+      <child>frame_link</child>
+    </joint>
+
+    <!-- Moving door panel -->
+    <link name="door_link">
+      <pose>0 0 0.75 0 0 0</pose>
+      <inertial>
+        <mass>40.0</mass>
+        <inertia>
+          <ixx>10.83</ixx>
+          <ixy>0.0</ixy>
+          <ixz>0.0</ixz>
+          <iyy>7.53</iyy>
+          <iyz>0.0</iyz>
+          <izz>3.37</izz>
+        </inertia>
+      </inertial>
+
+      <collision name="door_collision">
+        <geometry>
+          <box>
+            <size>0.16 1.00 1.50</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="door_visual">
+        <geometry>
+          <box>
+            <size>0.16 1.00 1.50</size>
+          </box>
+        </geometry>
+        <material>
+          <ambient>0.7 0.2 0.2 1</ambient>
+          <diffuse>0.85 0.25 0.25 1</diffuse>
+          <specular>0.2 0.2 0.2 1</specular>
+        </material>
+      </visual>
+    </link>
+
+    <!-- Prismatic sliding joint along Y (across the track) -->
+    <joint name="door_slide_joint" type="prismatic">
+      <parent>frame_link</parent>
+      <child>door_link</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit>
+          <lower>-0.5</lower>
+          <upper>2.0</upper>
+          <!-- Force limit >= 2000 N (rover max push is ~447 N) -->
+          <effort>2500.0</effort>
+          <!-- Speed parameter: 0.2 m/s -->
+          <velocity>0.2</velocity>
+        </limit>
+        <dynamics>
+          <damping>10.0</damping>
+          <friction>0.0</friction>
+        </dynamics>
+      </axis>
+    </joint>
+
+    <plugin filename="libsliding_door_controller.so"
+            name="simulation::SlidingDoorController">
+      <joint_name>door_slide_joint</joint_name>
+      <command_topic>/sliding_door/cmd_vel</command_topic>
+      <initial_velocity>0.2</initial_velocity>
+      <reversal_margin>0.001</reversal_margin>
+    </plugin>
+  </model>
+</sdf>

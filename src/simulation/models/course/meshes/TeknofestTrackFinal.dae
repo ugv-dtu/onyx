@@ -8751,34 +8751,6 @@
   </library_geometries>
   <library_visual_scenes>
     <visual_scene id="Scene" name="Scene">
-      <node id="Cylinder_044" name="Cylinder.044" type="NODE">
-        <matrix sid="transform">7.54979e-8 0 -1 18.52587 0 1 0 14.04708 1 0 7.54979e-8 1.883493 0 0 0 1</matrix>
-        <instance_geometry url="#Cylinder_077-mesh" name="Cylinder.044">
-          <bind_material>
-            <technique_common>
-              <instance_material symbol="Material_013-material" target="#Material_013-material">
-                <bind_vertex_input semantic="UVMap" input_semantic="TEXCOORD" input_set="0"/>
-              </instance_material>
-            </technique_common>
-          </bind_material>
-        </instance_geometry>
-      </node>
-      <node id="Cylinder_043" name="Cylinder.043" type="NODE">
-        <matrix sid="transform">7.54979e-8 0 -1 18.53044 0 1 0 14.04687 1 0 7.54979e-8 1.883493 0 0 0 1</matrix>
-        <instance_geometry url="#Cylinder_076-mesh" name="Cylinder.043"/>
-      </node>
-      <node id="Cylinder_042" name="Cylinder.042" type="NODE">
-        <matrix sid="transform">7.54979e-8 0 -0.5 18.53044 0 1 0 14.04575 1 0 3.7749e-8 1.883493 0 0 0 1</matrix>
-        <instance_geometry url="#Cylinder_075-mesh" name="Cylinder.042">
-          <bind_material>
-            <technique_common>
-              <instance_material symbol="Material_012-material" target="#Material_012-material">
-                <bind_vertex_input semantic="UVMap" input_semantic="TEXCOORD" input_set="0"/>
-              </instance_material>
-            </technique_common>
-          </bind_material>
-        </instance_geometry>
-      </node>
       <node id="Cube_004" name="Cube.004" type="NODE">
         <matrix sid="transform">0.07000005 0 0 18.54684 0 1 0 14.04875 0 0 0.7071428 1.881503 0 0 0 1</matrix>
         <instance_geometry url="#Cube-mesh" name="Cube.004"/>
@@ -9491,18 +9463,6 @@
         <matrix sid="transform">0.971154 -0.07392052 0 16.70915 0.2384533 0.3010577 0 -1.442683 0 0 1 0.399692 0 0 0 1</matrix>
         <instance_geometry url="#Cube_147-mesh" name="Cube.033"/>
       </node>
-      <node id="Cube_143" name="Cube.143" type="NODE">
-        <matrix sid="transform">5.66234e-8 0 0.08000004 -1.716352 0 0.5 0 5.858554 -0.7500001 0 6.03984e-9 0.9078025 0 0 0 1</matrix>
-        <instance_geometry url="#Cube_146-mesh" name="Cube.143">
-          <bind_material>
-            <technique_common>
-              <instance_material symbol="Material_007-material" target="#Material_007-material">
-                <bind_vertex_input semantic="UVMap" input_semantic="TEXCOORD" input_set="0"/>
-              </instance_material>
-            </technique_common>
-          </bind_material>
-        </instance_geometry>
-      </node>
       <node id="Cube_141" name="Cube.141" type="NODE">
         <matrix sid="transform">1 0 0 12.47153 0 1.6 0 13.97558 0 0 0.449069 0.4116037 0 0 0 1</matrix>
         <instance_geometry url="#Cube_144-mesh" name="Cube.141">
@@ -9813,66 +9773,6 @@
       </node>
       <node id="Stone_and_Gravel_Pile" name="Stone and Gravel Pile" type="NODE">
         <matrix sid="transform">1 -2.38419e-7 0 17.25707 2.38419e-7 1 0 0.7253628 0 0 1 1.90735e-6 0 0 0 1</matrix>
-      </node>
-      <node id="Traffic_Cone_Orange_002" name="Traffic Cone Orange.002" type="NODE">
-        <matrix sid="transform">1 -2.38419e-7 0 0.9251987 2.38419e-7 1 0 7.7418 0 0 1 -1.90735e-6 0 0 0 1</matrix>
-        <instance_geometry url="#cone_orange_002-mesh" name="Traffic Cone Orange.002">
-          <bind_material>
-            <technique_common>
-              <instance_material symbol="Material_016-material" target="#Material_016-material">
-                <bind_vertex_input semantic="UVChannel_1" input_semantic="TEXCOORD" input_set="0"/>
-              </instance_material>
-            </technique_common>
-          </bind_material>
-        </instance_geometry>
-      </node>
-      <node id="Traffic_Cone_Orange_001" name="Traffic Cone Orange.001" type="NODE">
-        <matrix sid="transform">1 -2.38419e-7 0 2.362454 2.38419e-7 1 0 6.109055 0 0 1 -1.90735e-6 0 0 0 1</matrix>
-        <instance_geometry url="#cone_orange_001-mesh" name="Traffic Cone Orange.001">
-          <bind_material>
-            <technique_common>
-              <instance_material symbol="Material_015-material" target="#Material_015-material">
-                <bind_vertex_input semantic="UVChannel_1" input_semantic="TEXCOORD" input_set="0"/>
-              </instance_material>
-            </technique_common>
-          </bind_material>
-        </instance_geometry>
-      </node>
-      <node id="Traffic_Cone_Orange" name="Traffic Cone Orange" type="NODE">
-        <matrix sid="transform">1 -2.38419e-7 0 4.027218 2.38419e-7 1 0 7.815487 0 0 1 -1.90735e-6 0 0 0 1</matrix>
-        <instance_geometry url="#cone_orange-mesh" name="Traffic Cone Orange">
-          <bind_material>
-            <technique_common>
-              <instance_material symbol="Material_019-material" target="#Material_019-material">
-                <bind_vertex_input semantic="UVChannel_1" input_semantic="TEXCOORD" input_set="0"/>
-              </instance_material>
-            </technique_common>
-          </bind_material>
-        </instance_geometry>
-      </node>
-      <node id="Traffic_Cone_001" name="Traffic Cone.001" type="NODE">
-        <matrix sid="transform">1 -2.38419e-7 0 5.259065 2.38419e-7 1 0 6.182971 0 0 1 -1.90735e-6 0 0 0 1</matrix>
-        <instance_geometry url="#cone_red_001-mesh" name="Traffic Cone.001">
-          <bind_material>
-            <technique_common>
-              <instance_material symbol="Material_014-material" target="#Material_014-material">
-                <bind_vertex_input semantic="UVChannel_1" input_semantic="TEXCOORD" input_set="0"/>
-              </instance_material>
-            </technique_common>
-          </bind_material>
-        </instance_geometry>
-      </node>
-      <node id="Traffic_Cone" name="Traffic Cone" type="NODE">
-        <matrix sid="transform">1 -2.38419e-7 0 6.796884 2.38419e-7 1 0 7.665618 0 0 1 -1.90735e-6 0 0 0 1</matrix>
-        <instance_geometry url="#cone_red-mesh" name="Traffic Cone">
-          <bind_material>
-            <technique_common>
-              <instance_material symbol="Material_018-material" target="#Material_018-material">
-                <bind_vertex_input semantic="UVChannel_1" input_semantic="TEXCOORD" input_set="0"/>
-              </instance_material>
-            </technique_common>
-          </bind_material>
-        </instance_geometry>
       </node>
       <node id="Plane" name="Plane" type="NODE">
         <matrix sid="transform">1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1</matrix>

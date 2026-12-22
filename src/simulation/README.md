@@ -27,3 +27,19 @@ ros2 run teleop_twist_keyboard teleop_twist_keyboard
 
 Drive with the keys shown by teleop. The turret accepts yaw and pitch targets
 in radians on `/turret/yaw/cmd` and `/turret/pitch/cmd`.
+
+The sliding door moves back and forth automatically between its joint limits.
+It accepts a velocity command in meters per second on `/sliding_door/cmd_vel`:
+positive values set its speed toward +Y, negative values set its speed toward
+-Y, and zero pauses it. After a nonzero command, it automatically reverses at
+each end. The model limits the speed to 0.2 m/s. For example:
+
+```bash
+ros2 topic pub --once /sliding_door/cmd_vel std_msgs/msg/Float64 \
+  '{data: 0.2}'
+```
+
+The `WaterPhysics` Gazebo system applies buoyancy and hydrodynamic drag to the
+rover chassis only while its footprint overlaps the configured water region in
+`worlds/tekno_world.sdf`. It uses the region's waterline and bottom, so the
+rover receives no water forces on dry parts of the course.
